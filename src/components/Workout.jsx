@@ -77,7 +77,9 @@ export default function Workout() {
     if (!exercise) return;
 
     setWorkout((prev) => {
-      const sets = prev?.[exercise] ? prev[exercise].split(',') : [];
+      const sets = (prev?.[exercise] || '').split(',').filter(Boolean);
+      if (!sets.length) return prev;
+
       sets.pop(); // remove the most recent set
 
       if (sets.length === 0) {
