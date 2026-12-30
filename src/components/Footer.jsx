@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { getLocalStorage, setLocalStorage, PUBLIC_BASE_URL } from '../lib';
+import { getLocalStorage } from '../lib';
 import QRCode from 'react-qr-code';
+import { Link } from 'react-router-dom';
 
-export default function Footer({ onSetup }) {
+export default function Footer() {
   const [version, setVersion] = useState('dev');
   const [showQR, setShowQR] = useState(false);
   const [exportUrl, setExportUrl] = useState(null);
@@ -18,7 +19,7 @@ export default function Footer({ onSetup }) {
 
   useEffect(() => {
     if (exportUrl) {
-      setShowQR(true)
+      setShowQR(true);
     }
   }, [exportUrl]);
 
@@ -26,21 +27,18 @@ export default function Footer({ onSetup }) {
     e.preventDefault();
     const { workouts, history } = getLocalStorage(4 * 3); // most recent first
 
-    // most recent, smallest weight per exercise 
-    const minimums = Object.entries(history)
-      .reduce((acc, [_date, exercises]) => {
-        for (const [exercise, sets] of Object.entries(exercises)) {
-          if (acc[exercise]) continue; // first one stays
+    // most recent, smallest weight per exercise
+    const minimums = Object.entries(history).reduce((acc, [_date, exercises]) => {
+      for (const [exercise, sets] of Object.entries(exercises)) {
+        if (acc[exercise]) continue; // first one stays
 
-          // smallest weight in all sets, set = weight x reps
-          acc[exercise] = Math.min(
-            ...sets.split(',').map((set) => parseFloat(set.split('x')[0]))
-          );
-        }
+        // smallest weight in all sets, set = weight x reps
+        acc[exercise] = Math.min(...sets.split(',').map((set) => parseFloat(set.split('x')[0])));
+      }
 
-        return acc;
-      }, {});
-    console.log("new minimums", minimums)
+      return acc;
+    }, {});
+    // console.log('new minimums', minimums);
 
     // same shape, new initial weights
     const updatedWorkouts = Object.fromEntries(
@@ -55,20 +53,17 @@ export default function Footer({ onSetup }) {
       ])
     );
 
-    const PUBLIC_BASE_URL = "https://serg-mo.github.io/workout/"
-    // const PUBLIC_BASE_URL = "http://localhost:8080/"
-    const url = `${PUBLIC_BASE_URL}?workouts=${encodeURIComponent(JSON.stringify(updatedWorkouts, null, 0))}`
-    console.log(url)
-    
+    // NOTE: must be relative, because production is on domain/folder/, see webpack.config.js::publicPath
+    const url = `${__webpack_public_path__}?workouts=${encodeURIComponent(JSON.stringify(updatedWorkouts, null, 0))}`;
     setExportUrl(url);
   };
 
   return (
     <footer className="w-full text-sm">
       <div className="flex flex-row justify-between">
-        <a className="cursor-pointer rounded px-2 hover:bg-gray-200" onClick={onSetup}>
+        <Link to="/setup" className="cursor-pointer rounded px-2 hover:bg-gray-200">
           setup
-        </a>
+        </Link>
         <a className="cursor-pointer rounded px-2 hover:bg-gray-200" onClick={onExport}>
           export
         </a>
@@ -87,10 +82,7 @@ export default function Footer({ onSetup }) {
             className="fixed inset-0 bg-black/70 flex items-center justify-center"
           >
             <div className="p-6 bg-white rounded-2xl shadow-2xl">
-              <QRCode
-                value={exportUrl}
-                size={256}
-              />
+              <QRCode value={exportUrl} size={256} />
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import yaml from 'js-yaml';
 import React, { useState } from 'react';
 import { getLocalStorage, setLocalStorage } from '../lib';
+import { useNavigate } from 'react-router-dom';
 
 const MIN_WORKOUTS = 2;
 const MIN_EXERCISES = 3;
@@ -52,6 +53,8 @@ function getUpdatedWorkouts() {
 
 export default function Setup({ back }) {
   const { history } = getLocalStorage();
+  const navigate = useNavigate();
+
   const [value, setValue] = useState(getUpdatedWorkouts());
 
   const onSubmit = (e) => {
@@ -59,7 +62,7 @@ export default function Setup({ back }) {
     const workouts = yaml.load(e.target.workouts.value);
     if (isValidWorkouts(workouts)) {
       setLocalStorage({ workouts, history }); // overwrite workouts, preserve history
-      window.location.reload();
+      navigate('/', { replace: true });
     } else {
       alert(`
         Minimum ${MIN_WORKOUTS} workouts, ${MIN_EXERCISES} exercises each

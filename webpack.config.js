@@ -1,11 +1,16 @@
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const path = require('path');
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-module.exports = {
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const PROD_URL = 'https://serg-mo.github.io/workout/';
+
+export default (env, argv) => ({
   entry: './src/index.js',
   output: {
     path: path.resolve(__dirname, 'docs'),
-    publicPath: 'auto',
+    publicPath: argv.mode === 'production' ? PROD_URL : '/',
     filename: 'bundle.js',
     clean: true,
   },
@@ -36,4 +41,4 @@ module.exports = {
     open: true,
     hot: true,
   },
-};
+});
