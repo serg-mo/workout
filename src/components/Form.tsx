@@ -1,11 +1,25 @@
-import React, { useEffect, useState } from 'react';
-import { arrayRange, getPreviousWorkoutSet, makeWeightOptions } from '../lib';
-import ExercisePickerV2 from './form/exercisePickerV2';
+import { useEffect, useState } from 'react';
+import { arrayRange, getPreviousWorkoutSet, makeWeightOptions, Workout } from '../lib';
+import ExercisePicker from './ExercisePicker';
 
-export default function Form({ workout, exercises, exercise, setExercise, handleSave, undoLast }) {
-  const [weight, setWeight] = useState(undefined);
-  const [reps, setReps] = useState(0);
-  const [weightOptions, setWeightOptions] = useState([]);
+export default function Form({
+  workout,
+  exercises,
+  exercise,
+  setExercise,
+  handleSave,
+  undoLast,
+}: {
+  workout: Workout | null;
+  exercises: Record<string, number>;
+  exercise: string;
+  setExercise: (exercise: string) => void;
+  handleSave: (exercise: string, weight: number | string, reps: number | string) => void;
+  undoLast: () => void;
+}) {
+  const [weight, setWeight] = useState<string | number>(0);
+  const [reps, setReps] = useState<number | string>(0);
+  const [weightOptions, setWeightOptions] = useState<number[]>([]);
   const repsOptions = arrayRange(3, 20, 1); // 3-20 reps
 
   useEffect(() => {
@@ -38,7 +52,7 @@ export default function Form({ workout, exercises, exercise, setExercise, handle
 
   return (
     <div className="flex flex-row flex-wrap gap-2 justify-between text-2xl text-center">
-      <ExercisePickerV2 {...{ workout, exercises, exercise, setExercise }} />
+      <ExercisePicker {...{ workout, exercises, exercise, setExercise }} />
 
       <select
         value={weight}

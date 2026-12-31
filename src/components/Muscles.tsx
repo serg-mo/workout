@@ -7,20 +7,21 @@ import {
   Title,
   Tooltip,
 } from 'chart.js';
-import React, { useEffect, useState } from 'react';
+import type { ChartData, ChartOptions } from 'chart.js';
+import { useEffect, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Title, Tooltip, Legend);
 
 export default function Muscles() {
-  const [chartData, setChartData] = useState(null);
+  const [chartData, setChartData] = useState<ChartData<'bar', number[]> | null>(null);
 
   useEffect(() => {
     fetch('/muscles.json')
       .then((res) => res.json())
-      .then((data) => {
-        const primaryCounts = {};
-        const secondaryCounts = {};
+      .then((data: Array<{ primary: string; secondary: string }>) => {
+        const primaryCounts: Record<string, number> = {};
+        const secondaryCounts: Record<string, number> = {};
 
         Object.values(data).forEach(({ primary, secondary }) => {
           primary.split(',').forEach((m) => {
@@ -69,7 +70,7 @@ export default function Muscles() {
 
   if (!chartData) return <p className="text-center mt-4 text-gray-600">Loading chart...</p>;
 
-  const options = {
+  const options: ChartOptions<'bar'> = {
     indexAxis: 'y',
     responsive: true,
     scales: {

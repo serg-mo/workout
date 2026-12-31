@@ -1,12 +1,12 @@
 import yaml from 'js-yaml';
 import React, { useState } from 'react';
-import { getLocalStorage, setLocalStorage } from '../lib';
+import { setLocalStorage, getLocalStorage, Workouts } from '../lib';
 import { useNavigate } from 'react-router-dom';
 
 const MIN_WORKOUTS = 2;
 const MIN_EXERCISES = 3;
 
-function isValidWorkouts(workouts) {
+function isValidWorkouts(workouts: Workouts | null): workouts is Workouts {
   // expected shape example: weekday > exercise > weight
   const isValidWorkouts =
     workouts &&
@@ -21,7 +21,7 @@ function isValidWorkouts(workouts) {
         Object.values(exercises).every((weight) => !isNaN(Number(weight)))
     );
 
-  return isValidWorkouts && isValidExercises;
+  return Boolean(isValidWorkouts && isValidExercises);
 }
 
 const placeholder = {
@@ -46,20 +46,22 @@ const placeholder = {
 };
 
 function getUpdatedWorkouts() {
-  const { workouts, history } = getLocalStorage();
+  const { workouts } = getLocalStorage();
   // TODO: for every exercise, find the weight of the first set and update it from workouts/placeholder
   return yaml.dump(Object.keys(workouts).length ? workouts : placeholder);
 }
 
-export default function Setup({ back }) {
+export default function Setup({ back }: { back?: () => void }) {
   const { history } = getLocalStorage();
   const navigate = useNavigate();
 
   const [value, setValue] = useState(getUpdatedWorkouts());
 
-  const onSubmit = (e) => {
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const workouts = yaml.load(e.target.workouts.value);
+    const workouts = yaml.load(
+      ((e.target as HTMLFormElement).elements.namedItem('workouts') as HTMLTextAreaElement).value
+    ) as Workouts | null;
     if (isValidWorkouts(workouts)) {
       setLocalStorage({ workouts, history }); // overwrite workouts, preserve history
       navigate('/', { replace: true });
@@ -76,8 +78,8 @@ export default function Setup({ back }) {
       <div className="font-bold text-center">Setup</div>
       <textarea
         name="workouts"
-        cols="40"
-        rows="20"
+        cols={40}
+        rows={20}
         value={value}
         onChange={(e) => setValue(e.target.value)}
         className="grow m-auto border border-gray-500 font-mono text-sm text-left focus:outline-none"

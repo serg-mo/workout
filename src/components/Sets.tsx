@@ -1,10 +1,9 @@
-import moment from 'moment';
-import React from 'react';
-
-export default function Sets({ date, sets }) {
+export default function Sets({ date, sets }: { date?: string; sets: string }) {
   // NOTE: a set is weight + reps, e.g., 135x10
-  const format = 'MMM D';
-  const title = date ? moment(date).format(format) : 'Today';
+  // date keys are YYYY-MM-DD (lib.ts::formatDate), T00:00:00 keeps the parse local
+  const title = date
+    ? new Date(`${date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    : 'Today';
 
   // console.log({ date, sets });
 

@@ -1,9 +1,14 @@
-import React from 'react';
-import { formatDate, getLocalStorage } from '../lib';
+import { formatDate, getLocalStorage, Workout } from '../lib';
 import Sets from './Sets';
 
 // TODO: consider saving history in the dashboard format, ie exercise:date:set.
-export default function Dashboard({ workout, exercise }) {
+export default function Dashboard({
+  workout,
+  exercise,
+}: {
+  workout: Workout | null;
+  exercise: string;
+}) {
   const { history } = getLocalStorage(); // most recent first
   const today = formatDate();
 

@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 const PROD_URL = 'https://serg-mo.github.io/workout/';
 
 export default (env, argv) => ({
-  entry: './src/index.js',
+  entry: './src/index.tsx',
   output: {
     path: path.resolve(__dirname, 'docs'),
     publicPath: argv.mode === 'production' ? PROD_URL : '/',
@@ -17,14 +17,9 @@ export default (env, argv) => ({
   module: {
     rules: [
       {
-        test: /\.(js|jsx)$/,
+        test: /\.(ts|tsx)$/,
         exclude: /node_modules/,
-        use: {
-          loader: 'babel-loader',
-          options: {
-            presets: ['@babel/preset-env', '@babel/preset-react'],
-          },
-        },
+        use: 'ts-loader',
       },
       {
         test: /\.css$/,
@@ -34,7 +29,7 @@ export default (env, argv) => ({
   },
   plugins: [new HtmlWebpackPlugin({ template: './public/index.html' })],
   resolve: {
-    extensions: ['.js', '.jsx'],
+    extensions: ['.js', '.jsx', '.ts', '.tsx'],
   },
   devServer: {
     static: './public',

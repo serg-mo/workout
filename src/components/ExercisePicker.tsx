@@ -1,12 +1,20 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Workout } from '../lib';
 
-export default function ExercisePickerV2({
+export default function ExercisePicker({
   workout,
   exercises,
   exercise: currentExercise,
   setExercise,
+}: {
+  workout: Workout | null;
+  exercises: Record<string, number>;
+  exercise: string;
+  setExercise: (exercise: string) => void;
 }) {
-  const [exerciseOptions, setExerciseOptions] = useState([]);
+  const [exerciseOptions, setExerciseOptions] = useState<Array<{ ex: string; setCount: string }>>(
+    []
+  );
 
   useEffect(() => {
     if (!exercises) {
@@ -18,7 +26,7 @@ export default function ExercisePickerV2({
       Object.keys(exercises).map((ex) => {
         const sets = workout?.[ex] ? workout[ex].split(',') : [];
         // const setCount = sets.length > 0 ? '*'.repeat(sets.length) : '';
-        const setCount = sets.length > 0 ? ['I', 'II', 'III', 'IV'][sets.length - 1] : '';
+        const setCount = sets.length > 0 ? ['I', 'II', 'III', 'IV'][sets.length - 1] ?? '' : '';
         return { ex, setCount };
       })
     );

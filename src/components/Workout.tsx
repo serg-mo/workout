@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Dashboard from './Dashboard';
 import Form from './Form';
-import { formatDate, formatHistory, formatSet, getLocalStorage, setLocalStorage } from '../lib';
+import { formatDate, formatHistory, formatSet, setLocalStorage, getLocalStorage } from '../lib';
+import type { Workout } from '../lib';
 import { useParams } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 
@@ -9,8 +10,8 @@ export default function Workout() {
   const { workoutName } = useParams();
   const navigate = useNavigate();
 
-  const [workout, setWorkout] = useState(null);
-  const [exercises, setExercises] = useState([]);
+  const [workout, setWorkout] = useState<Workout | null>(null);
+  const [exercises, setExercises] = useState<Record<string, number>>({});
   const [exercise, setExercise] = useState(''); // must exist outside of form
 
   const { workouts, history } = getLocalStorage();
@@ -18,12 +19,14 @@ export default function Workout() {
   useEffect(() => {
     try {
       // query parameters set in Footer.jsx::onExport
-      const importWorkouts = JSON.parse(
-        decodeURIComponent(new URLSearchParams(window.location.search).get('workouts'))
-      );
-      if (importWorkouts) {
-        setLocalStorage({ workouts: importWorkouts, history });
-        window.history.replaceState({}, '', window.location.pathname); // same url without query params
+      const workoutsParam = new URLSearchParams(window.location.search).get('workouts');
+      if (workoutsParam) {
+        const importWorkouts = JSON.parse(decodeURIComponent(workoutsParam));
+        // TODO: validate workouts shape here
+        if (importWorkouts) {
+          setLocalStorage({ workouts: importWorkouts, history });
+          window.history.replaceState({}, '', window.location.pathname); // same url without query params
+        }
       }
     } catch (e) {
       console.error('Bad import:', e);
@@ -50,7 +53,7 @@ export default function Workout() {
   }, [workouts]);
 
   useEffect(() => {
-    if (!workoutName || !workouts || !Object.keys(workouts).includes(workoutName)) {
+    if (!workoutName || !Object.keys(workouts).includes(workoutName)) {
       navigate('/setup', { replace: true });
       return; // return is important
     }
@@ -59,25 +62,26 @@ export default function Workout() {
     setExercise(Object.keys(workouts[workoutName])[0]); // first exercise in a workout
   }, [workoutName]);
 
-  const handleSave = (exercise, weight, reps) => {
+  const handleSave = (exercise: string, weight: number | string, reps: number | string) => {
     setWorkout((prev) => {
       const MAX_SETS = 4;
       const sets = (prev?.[exercise] ?? '').split(',').filter(Boolean); // ignore empties
       return sets.length < MAX_SETS
         ? {
-            ...prev,
-            [exercise]: [...sets, formatSet({ weight, reps })].join(','),
-          }
+          ...prev,
+          [exercise]: [...sets, formatSet({ weight, reps })].join(','),
+        }
         : prev;
     });
   };
 
-  // TODO: after enough undos, I sometimes end up with a date key but no value
   const undoLast = () => {
     if (!exercise) return;
 
     setWorkout((prev) => {
-      const sets = (prev?.[exercise] || '').split(',').filter(Boolean);
+      if (!prev) return prev;
+
+      const sets = (prev[exercise] || '').split(',').filter(Boolean);
       if (!sets.length) return prev;
 
       sets.pop(); // remove the most recent set

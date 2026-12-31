@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 export default function Footer() {
   const [version, setVersion] = useState('dev');
   const [showQR, setShowQR] = useState(false);
-  const [exportUrl, setExportUrl] = useState(null);
+  const [exportUrl, setExportUrl] = useState<string>('');
 
   useEffect(() => {
     // NOTE: github action writes to this file and no-cache is important
@@ -23,21 +23,24 @@ export default function Footer() {
     }
   }, [exportUrl]);
 
-  const onExport = (e) => {
+  const onExport = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const { workouts, history } = getLocalStorage(4 * 3); // most recent first
 
     // most recent, smallest weight per exercise
-    const minimums = Object.entries(history).reduce((acc, [_date, exercises]) => {
-      for (const [exercise, sets] of Object.entries(exercises)) {
-        if (acc[exercise]) continue; // first one stays
+    const minimums = Object.entries(history).reduce<Record<string, number>>(
+      (acc, [_date, exercises]) => {
+        for (const [exercise, sets] of Object.entries(exercises)) {
+          if (acc[exercise]) continue; // first one stays
 
-        // smallest weight in all sets, set = weight x reps
-        acc[exercise] = Math.min(...sets.split(',').map((set) => parseFloat(set.split('x')[0])));
-      }
+          // smallest weight in all sets, set = weight x reps
+          acc[exercise] = Math.min(...sets.split(',').map((set) => parseFloat(set.split('x')[0])));
+        }
 
-      return acc;
-    }, {});
+        return acc;
+      },
+      {}
+    );
     // console.log('new minimums', minimums);
 
     // same shape, new initial weights
@@ -54,7 +57,9 @@ export default function Footer() {
     );
 
     // NOTE: must be relative, because production is on domain/folder/, see webpack.config.js::publicPath
-    const url = `${__webpack_public_path__}?workouts=${encodeURIComponent(JSON.stringify(updatedWorkouts, null, 0))}`;
+    const url = `${__webpack_public_path__}?workouts=${encodeURIComponent(
+      JSON.stringify(updatedWorkouts, null, 0)
+    )}`;
     setExportUrl(url);
   };
 
