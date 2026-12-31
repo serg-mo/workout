@@ -1,7 +1,7 @@
 import yaml from 'js-yaml';
 import React, { useState } from 'react';
 import { setLocalStorage, getLocalStorage, Workouts } from '../lib';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 const MIN_WORKOUTS = 2;
 const MIN_EXERCISES = 3;
@@ -26,7 +26,7 @@ function isValidWorkouts(workouts: Workouts | null): workouts is Workouts {
 
 const placeholder = {
   MONDAY: {
-    'Kettlebell Squat': 16,
+    'Kettlebell Goblet Squat': 16,
     'Dumbbell Flat Press': 20,
     'Dumbbell Pullover': 60,
     'Dumbbell Fly': 10,
@@ -41,21 +41,33 @@ const placeholder = {
     'Kettlebell Swing': 16,
     'Kettlebell Good Morning': 20,
     'Kettlebell Deadlift': 16,
-    'Kettlebell Row': 16,
+    'Kettlebell Rear Delt Row': 16,
   },
 };
 
-function getUpdatedWorkouts() {
-  const { workouts } = getLocalStorage();
-  // TODO: for every exercise, find the weight of the first set and update it from workouts/placeholder
-  return yaml.dump(Object.keys(workouts).length ? workouts : placeholder);
-}
-
 export default function Setup({ back }: { back?: () => void }) {
-  const { history } = getLocalStorage();
+  const { history, workouts } = getLocalStorage();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  const [value, setValue] = useState(getUpdatedWorkouts());
+  const [value, setValue] = useState(() => {
+    // query param set in Footer.tsx::onExport (QR code payload)
+    const imported = searchParams.get('workouts');
+    if (imported) {
+      try {
+        const workouts = JSON.parse(imported) as Workouts | null;
+        if (isValidWorkouts(workouts)) {
+          return yaml.dump(workouts); // fill the payload instead of placeholder
+        }
+      } catch (e) {
+        console.error('Bad import:', e);
+      }
+      // fall back to placeholder on bad payload
+    }
+
+    // TODO: for every exercise, find the weight of the first set and update it from workouts/placeholder
+    return yaml.dump(Object.keys(workouts).length ? workouts : placeholder);
+  });
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

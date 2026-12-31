@@ -17,23 +17,6 @@ export default function Workout() {
   const { workouts, history } = getLocalStorage();
 
   useEffect(() => {
-    try {
-      // query parameters set in Footer.jsx::onExport
-      const workoutsParam = new URLSearchParams(window.location.search).get('workouts');
-      if (workoutsParam) {
-        const importWorkouts = JSON.parse(decodeURIComponent(workoutsParam));
-        // TODO: validate workouts shape here
-        if (importWorkouts) {
-          setLocalStorage({ workouts: importWorkouts, history });
-          window.history.replaceState({}, '', window.location.pathname); // same url without query params
-        }
-      }
-    } catch (e) {
-      console.error('Bad import:', e);
-    }
-  }, []);
-
-  useEffect(() => {
     const today = formatDate();
 
     if (workout === null && history?.[today]) {

@@ -12,7 +12,7 @@ const root = ReactDOM.createRoot(document.getElementById('root')!);
 
 root.render(
   <React.StrictMode>
-    <div className="h-screen sm:h-full sm:w-full sm:max-w-sm  flex flex-col justify-start items-center gap-2 m-auto p-2">
+    <div className="h-screen sm:h-full sm:w-full flex flex-col justify-start items-center gap-2 m-auto p-2">
       <HashRouter>
         <Routes>
           <Route path="/" element={<Workouts />} />

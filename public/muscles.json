@@ -1,7 +1,7 @@
 {
   "Dumbbell Bent-Over Row": {
     "primary": "Latissimus Dorsi, Rhomboids, Trapezius, Deltoids",
-    "secondary": "Biceps, Forearms, Erector spinae, Core"
+    "secondary": "Biceps, Forearms, Erector Spinae, Core"
   },
   "Dumbbell Curl": {
     "primary": "Biceps, Brachialis",
@@ -9,43 +9,39 @@
   },
   "Dumbbell Extension": {
     "primary": "Triceps",
-    "secondary": "Anconeus, Forearms"
+    "secondary": "Forearms"
   },
   "Dumbbell Flat Press": {
-    "primary": "Pectoralis, Deltoids",
-    "secondary": "Triceps, Serratus Anterior, Core"
+    "primary": "Pectorals, Deltoids",
+    "secondary": "Triceps, Serratus Anterior, Rotator Cuff, Core"
   },
   "Dumbbell Fly": {
-    "primary": "Pectoralis",
-    "secondary": "Deltoids, Biceps, Rotator cuff"
+    "primary": "Pectorals",
+    "secondary": "Deltoids, Biceps, Serratus Anterior, Rotator Cuff, Core"
   },
   "Dumbbell Front Raise": {
     "primary": "Deltoids",
-    "secondary": "Supraspinatus, Pectoralis, Trapezius, Serratus Anterior"
+    "secondary": "Supraspinatus, Pectorals, Trapezius, Serratus Anterior"
   },
   "Dumbbell Incline Press": {
-    "primary": "Pectoralis, Deltoids",
-    "secondary": "Triceps, Serratus Anterior, Core"
+    "primary": "Pectorals, Deltoids",
+    "secondary": "Triceps, Serratus Anterior, Rotator Cuff, Core"
   },
   "Dumbbell Lateral Raise": {
     "primary": "Deltoids",
-    "secondary": "Deltoids, Supraspinatus, Trapezius"
+    "secondary": "Supraspinatus, Trapezius"
   },
   "Dumbbell Pullover": {
-    "primary": "Latissimus Dorsi, Pectoralis",
+    "primary": "Latissimus Dorsi, Pectorals",
     "secondary": "Teres, Triceps, Serratus Anterior, Core"
   },
   "Dumbbell Reverse Fly": {
     "primary": "Deltoids, Rhomboids, Trapezius",
-    "secondary": "Infraspinatus, Teres, Rotator cuff, Trapezius"
-  },
-  "Kettlebell Goblet Squat": {
-    "primary": "Quadriceps, Glutes",
-    "secondary": "Hamstrings, Core, Adductors, Calves"
+    "secondary": "Infraspinatus, Teres, Rotator Cuff"
   },
   "Kettlebell Good Morning": {
-    "primary": "Erector Spinae, Glutes, Hamstrings",
-    "secondary": "Core, Adductors, Lower back"
+    "primary": "Hamstrings, Glutes, Erector Spinae",
+    "secondary": "Core, Adductors"
   },
   "Kettlebell Lunges": {
     "primary": "Quadriceps, Glutes",
@@ -55,8 +51,20 @@
     "primary": "Deltoids, Triceps",
     "secondary": "Trapezius, Serratus Anterior, Core"
   },
+  "Kettlebell Row": {
+    "primary": "Latissimus Dorsi, Rhomboids, Trapezius",
+    "secondary": "Rear Deltoid, Biceps, Forearms, Erector Spinae, Core"
+  },
+  "Kettlebell Squat": {
+    "primary": "Quadriceps, Glutes",
+    "secondary": "Hamstrings, Erector Spinae, Abs, Adductors, Calves"
+  },
   "Kettlebell Swing": {
     "primary": "Glutes, Hamstrings, Erector Spinae",
-    "secondary": "Adductors, Trapezius, Forearms, Core"
+    "secondary": "Latissimus Dorsi, Trapezius, Core, Forearms"
+  },
+  "Kettlebell Deadlift": {
+    "primary": "Back, Glutes, Hamstrings",
+    "secondary": "Forearms, Core"
   }
 }

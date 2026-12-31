@@ -57,7 +57,7 @@ export default function Footer() {
     );
 
     // NOTE: must be relative, because production is on domain/folder/, see webpack.config.js::publicPath
-    const url = `${__webpack_public_path__}?workouts=${encodeURIComponent(
+    const url = `${__webpack_public_path__}#/setup?workouts=${encodeURIComponent(
       JSON.stringify(updatedWorkouts, null, 0)
     )}`;
     setExportUrl(url);

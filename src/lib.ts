@@ -1,8 +1,10 @@
 export const LOCAL_STORAGE_KEY = 'workout';
 
 export type Workout = Record<string, string>; // exercise -> "135x10, 140x8"
-export type Workouts = Record<string, Record<string, number>>; // workoutName -> exercise -> weight
-export type History = Record<string, Workout>; // date -> workout
+export type Workouts = Record<string, Record<string, number>>; // workoutName -> exercise -> initWeight
+export type History = Record<string, Workout>; // date -> exercise -> "135x10, 140x8"
+export type MusclesJson = Record<string, { primary: string; secondary: string }>; // exercise -> primary and secondary muscles
+type DataShape = { workouts: Workouts; history: History };
 
 export function formatDate(when: Date | number = new Date()) {
   return new Date(when).toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
@@ -42,7 +44,7 @@ export function arrayRange(min: number, max: number, step: number): number[] {
   return array;
 }
 
-export function setLocalStorage(payload?: { workouts: Workouts; history: History } | null) {
+export function setLocalStorage(payload?: DataShape | null) {
   if (!payload || !('workouts' in payload) || !('history' in payload)) {
     return;
   }
@@ -52,7 +54,7 @@ export function setLocalStorage(payload?: { workouts: Workouts; history: History
 
 export function getLocalStorage(size = 0) {
   const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-  const data: { workouts: Workouts; history: History } | null = raw ? JSON.parse(raw) : null;
+  const data: DataShape | null = raw ? JSON.parse(raw) : null;
   if (!data) {
     return { workouts: {}, history: {} };
   }
