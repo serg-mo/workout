@@ -4,6 +4,7 @@ import Setup from './components/Setup';
 import Workout from './components/Workout';
 import Workouts from './components/Workouts';
 import Muscles from './components/Muscles';
+import { MusclesProvider } from './context/MusclesContext';
 import { HashRouter, Routes, Route } from 'react-router-dom';
 
 import './index.css';
@@ -18,7 +19,14 @@ root.render(
           <Route path="/" element={<Workouts />} />
           <Route path="/:workoutName" element={<Workout />} />
           <Route path="/setup" element={<Setup />} />
-          <Route path="/muscles" element={<Muscles />} />
+          <Route
+            path="/muscles"
+            element={
+              <MusclesProvider>
+                <Muscles />
+              </MusclesProvider>
+            }
+          />
         </Routes>
       </HashRouter>
     </div>

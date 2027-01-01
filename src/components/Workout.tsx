@@ -51,9 +51,9 @@ export default function Workout() {
       const sets = (prev?.[exercise] ?? '').split(',').filter(Boolean); // ignore empties
       return sets.length < MAX_SETS
         ? {
-          ...prev,
-          [exercise]: [...sets, formatSet({ weight, reps })].join(','),
-        }
+            ...prev,
+            [exercise]: [...sets, formatSet({ weight, reps })].join(','),
+          }
         : prev;
     });
   };

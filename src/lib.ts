@@ -3,7 +3,6 @@ export const LOCAL_STORAGE_KEY = 'workout';
 export type Workout = Record<string, string>; // exercise -> "135x10, 140x8"
 export type Workouts = Record<string, Record<string, number>>; // workoutName -> exercise -> initWeight
 export type History = Record<string, Workout>; // date -> exercise -> "135x10, 140x8"
-export type MusclesJson = Record<string, { primary: string; secondary: string }>; // exercise -> primary and secondary muscles
 type DataShape = { workouts: Workouts; history: History };
 
 export function formatDate(when: Date | number = new Date()) {
